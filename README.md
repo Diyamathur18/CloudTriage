@@ -1,8 +1,8 @@
-# OnCallify
+# CloudTriage
 
 **An autonomous on-call reliability agent with cryptographic safety gates and paired statistical experimentation.**
 
-OnCallify investigates service outages, diagnoses root causes from logs, metrics, and change ledgers, and proposes exactly one allowlisted remediation. Every mutation requires explicit human approval via an 8-character cryptographic fingerprint—or an explicit, scoped standing contract. No remediation is marked recovered until real post-fix health checks and metric baselines verify stability.
+CloudTriage investigates service outages, diagnoses root causes from logs, metrics, and change ledgers, and proposes exactly one allowlisted remediation. Every mutation requires explicit human approval via an 8-character cryptographic fingerprint—or an explicit, scoped standing contract. No remediation is marked recovered until real post-fix health checks and metric baselines verify stability.
 
 Diagnoser improvements (heuristics, ML models, or LLMs) are benchmarked against real replayed outages using paired statistical hypothesis testing (McNemar, Holm-Bonferroni, mSPRT), ensuring that changes merge only when proven non-inferior in accuracy and safe in production.
 
@@ -58,7 +58,7 @@ Diagnoser improvements (heuristics, ML models, or LLMs) are benchmarked against 
 
 ## Cryptographic Safety Model
 
-Safety in OnCallify is enforced deterministically in code and database constraints, never delegated to model prompts:
+Safety in CloudTriage is enforced deterministically in code and database constraints, never delegated to model prompts:
 
 1. **Strict 5-Action Allowlist**:
    Only five actions can ever touch infrastructure:
@@ -94,7 +94,7 @@ Safety in OnCallify is enforced deterministically in code and database constrain
 
 ## Evaluation & Statistical Rigor
 
-Rather than evaluating on synthetic benchmarks, OnCallify is evaluated against **56 real incidents captured from the live stack** across 7 distinct fault families (8 variations each, including red-herring noise such as unrelated commits or secret rotations):
+Rather than evaluating on synthetic benchmarks, CloudTriage is evaluated against **56 real incidents captured from the live stack** across 7 distinct fault families (8 variations each, including red-herring noise such as unrelated commits or secret rotations):
 
 | Fault Family | Outage Mechanism | Expected Valid Fix |
 |---|---|---|
@@ -205,5 +205,5 @@ make eval-llm
 
 ## License & Notices
 
-OnCallify is distributed under the [MIT License](LICENSE).  
+CloudTriage is distributed under the [MIT License](LICENSE).  
 Third-party copyright notices and architectural lineage are preserved in [LICENSE-BEACON](LICENSE-BEACON) and [docs/ORIGIN.md](docs/ORIGIN.md).
